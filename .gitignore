@@ -1,0 +1,25 @@
+# 密钥与证书，绝不入库
+.gemini_key
+*.key
+*.pem
+*.crt
+.env
+
+# 数据与录音（在 ~/VoiceInbox，不在本仓）
+VoiceInbox/
+corpus/
+*.opus
+*.wav
+*.mp3
+*.m4a
+
+# 运行时
+__pycache__/
+*.pyc
+.venv/
+models/
+ollama/Ollama.app/
+*.log
+server.py.v2
+server.py.orig
+.DS_Store
