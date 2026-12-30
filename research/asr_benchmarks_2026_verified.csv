@@ -1,0 +1,110 @@
+model,vendor,release_date,access_type,benchmark_suite,dataset,metric,score,unit,lower_is_better,notes,source_ref,source_url
+Qwen-Audio-3.1-ASR,Alibaba,2026-09-23,API,Multilingual ASR,GigaSpeechBench-7,Macro-Avg Error,15.09,%,True,32.9% rel. reduction vs 3.0,arXiv:2610.28711 Fig 1(a) p.1,https://arxiv.org/abs/2610.28711
+Qwen-Audio-3.0-ASR,Alibaba,2026,API,Multilingual ASR,GigaSpeechBench-7,Macro-Avg Error,22.50,%,True,Baseline predecessor,arXiv:2610.28711 Fig 1(a) p.1,https://arxiv.org/abs/2610.28711
+Doubao-ASR,ByteDance,2025-12,API,Multilingual ASR,GigaSpeechBench-7,Macro-Avg Error,22.76,%,True,Unified API eval,arXiv:2610.28711 Fig 1(a) p.1,https://arxiv.org/abs/2610.28711
+Gemini-3.1-Pro,Google,2026,API,Multilingual ASR,GigaSpeechBench-7,Macro-Avg Error,27.69,%,True,Unified API eval,arXiv:2610.28711 Fig 1(a) p.1,https://arxiv.org/abs/2610.28711
+Qwen-Audio-3.1-ASR,Alibaba,2026-09-23,API,Public ASR (Panel B),AISHELL-1,CER,1.08,%,True,Unified API eval,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Tencent Hy-ASR-3.0-preview,Tencent,2026-08,API,Public ASR (Panel B),AISHELL-1,CER,0.78,%,True,Preview version; GA 2026-12-14,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Fun-ASR-Flash,Alibaba,2025-09,API,Public ASR (Panel B),AISHELL-1,CER,0.76,%,True,Unified API eval,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Doubao-ASR,ByteDance,2025-12,API,Public ASR (Panel B),AISHELL-1,CER,1.54,%,True,Unified API eval,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Azure MAI-Transcribe-2,Microsoft,2026,API,Public ASR (Panel B),AISHELL-1,CER,1.49,%,True,Unified API eval,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+GPT-4o Transcribe,OpenAI,2025-03,API,Public ASR (Panel B),AISHELL-1,CER,3.34,%,True,Unified API eval,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Qwen-Audio-3.1-ASR,Alibaba,2026-09-23,API,Public ASR (Panel B),AISHELL-2 (test-ios),CER,2.05,%,True,Unified API eval,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Tencent Hy-ASR-3.0-preview,Tencent,2026-08,API,Public ASR (Panel B),AISHELL-2 (test-ios),CER,2.15,%,True,Preview version,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Fun-ASR-Flash,Alibaba,2025-09,API,Public ASR (Panel B),AISHELL-2 (test-ios),CER,1.93,%,True,Best in Panel B,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Doubao-ASR,ByteDance,2025-12,API,Public ASR (Panel B),AISHELL-2 (test-ios),CER,2.66,%,True,Unified API eval,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Qwen-Audio-3.1-ASR,Alibaba,2026-09-23,API,Public ASR (Panel B),FLEURS-zh,CER,2.25,%,True,Best in Panel B,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Tencent Hy-ASR-3.0-preview,Tencent,2026-08,API,Public ASR (Panel B),FLEURS-zh,CER,2.38,%,True,Preview version,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Fun-ASR-Flash,Alibaba,2025-09,API,Public ASR (Panel B),FLEURS-zh,CER,5.52,%,True,Unified API eval,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Azure MAI-Transcribe-2,Microsoft,2026,API,Public ASR (Panel B),FLEURS-zh,CER,5.38,%,True,Unified API eval,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+GPT-4o Transcribe,OpenAI,2025-03,API,Public ASR (Panel B),FLEURS-zh,CER,6.14,%,True,Unified API eval,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Doubao-ASR,ByteDance,2025-12,API,Public ASR (Panel B),FLEURS-zh,CER,8.18,%,True,Unified API eval,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Qwen-Audio-3.1-ASR,Alibaba,2026-09-23,API,Public ASR (Panel B),FLEURS-en,WER,4.72,%,True,Best in Panel B,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Fun-ASR-Flash,Alibaba,2025-09,API,Public ASR (Panel B),FLEURS-en,WER,4.95,%,True,Unified API eval,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Azure MAI-Transcribe-2,Microsoft,2026,API,Public ASR (Panel B),FLEURS-en,WER,5.38,%,True,Unified API eval,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Tencent Hy-ASR-3.0-preview,Tencent,2026-08,API,Public ASR (Panel B),FLEURS-en,WER,5.45,%,True,Preview version,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+GPT-4o Transcribe,OpenAI,2025-03,API,Public ASR (Panel B),FLEURS-en,WER,5.79,%,True,Unified API eval,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Doubao-ASR,ByteDance,2025-12,API,Public ASR (Panel B),FLEURS-en,WER,6.50,%,True,Unified API eval,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Qwen-Audio-3.1-ASR,Alibaba,2026-09-23,API,Public ASR (Panel B),LibriSpeech-clean,WER,1.23,%,True,Best in Panel B,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Qwen-Audio-3.1-ASR,Alibaba,2026-09-23,API,Public ASR (Panel B),LibriSpeech-other,WER,2.19,%,True,Best in Panel B,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Doubao-ASR,ByteDance,2025-12,API,Public ASR (Panel B),LibriSpeech-clean,WER,3.36,%,True,Unified API eval,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Doubao-ASR,ByteDance,2025-12,API,Public ASR (Panel B),LibriSpeech-other,WER,4.46,%,True,Unified API eval,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Qwen-Audio-3.1-ASR,Alibaba,2026-09-23,API,Public ASR (Panel B),WeNetSpeech-net,CER,4.37,%,True,Corrected refs (#63),arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Fun-ASR-Flash,Alibaba,2025-09,API,Public ASR (Panel B),WeNetSpeech-net,CER,3.83,%,True,Best in Panel B,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Tencent Hy-ASR-3.0-preview,Tencent,2026-08,API,Public ASR (Panel B),WeNetSpeech-net,CER,4.16,%,True,Preview version,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Doubao-ASR,ByteDance,2025-12,API,Public ASR (Panel B),WeNetSpeech-net,CER,4.81,%,True,Unified API eval,arXiv:2610.28711 Table 2 Panel B p.19,https://arxiv.org/abs/2610.28711
+Qwen-Audio-3.1-ASR,Alibaba,2026-09-23,API,Chinese Dialect,KeSpeech(9)+WSYue(2) avg,Macro-Avg CER,4.55,%,True,11 public subsets,arXiv:2610.28711 Fig 10 p.19-21,https://arxiv.org/abs/2610.28711
+Tencent Hy-ASR-3.0-preview,Tencent,2026-08,API,Chinese Dialect,KeSpeech(9)+WSYue(2) avg,Macro-Avg CER,4.61,%,True,11 public subsets,arXiv:2610.28711 Fig 10 p.19-21,https://arxiv.org/abs/2610.28711
+Doubao-ASR,ByteDance,2025-12,API,Chinese Dialect,KeSpeech(9)+WSYue(2) avg,Macro-Avg CER,7.15,%,True,11 public subsets,arXiv:2610.28711 Fig 10 p.19-21,https://arxiv.org/abs/2610.28711
+Qwen-Audio-3.1-ASR,Alibaba,2026-09-23,API,Hotwords (P0),Person names,Recall,99.43,%,False,w/ hotwords (w/o 62.12%),arXiv:2610.28711 Table 4 p.24,https://arxiv.org/abs/2610.28711
+Qwen-Audio-3.1-ASR,Alibaba,2026-09-23,API,Hotwords (P0),AI entities,Recall,99.39,%,False,w/ hotwords (w/o 88.22%),arXiv:2610.28711 Table 4 p.24,https://arxiv.org/abs/2610.28711
+Fun-ASR-Flash,Alibaba,2025-09,API,Hotwords (P0),AI entities,Recall,90.55,%,False,w/ hotwords (w/o 79.88%),arXiv:2610.28711 Table 4 p.24,https://arxiv.org/abs/2610.28711
+Doubao-ASR,ByteDance,2025-12,API,Hotwords (P0),AI entities,Recall,65.24,%,False,w/ hotwords (w/o 44.21%),arXiv:2610.28711 Table 4 p.24,https://arxiv.org/abs/2610.28711
+Qwen-Audio-3.1-ASR-Flash-Message,Alibaba,2026-09-23,API,Streaming Latency,10 concurrent streams,First-char latency,100,ms,True,Self-hosted H100 (caveat!),arXiv:2610.28711 Table 6 p.25,https://arxiv.org/abs/2610.28711
+Doubao Streaming ASR 2.0,ByteDance,2025-12-05,API,Streaming Latency,10 concurrent streams,First-char latency,570,ms,True,Public API eval (caveat!),arXiv:2610.28711 Table 6 p.25,https://arxiv.org/abs/2610.28711
+Qwen-Audio-3.1-ASR-Flash-Message,Alibaba,2026-09-23,API,Streaming Latency,10 concurrent streams,Text-emission latency,220,ms,True,Self-hosted H100,arXiv:2610.28711 Table 6 p.25,https://arxiv.org/abs/2610.28711
+Doubao Streaming ASR 2.0,ByteDance,2025-12-05,API,Streaming Latency,10 concurrent streams,Text-emission latency,530,ms,True,Public API eval,arXiv:2610.28711 Table 6 p.25,https://arxiv.org/abs/2610.28711
+Qwen-Audio-3.1-ASR-Flash-Message,Alibaba,2026-09-23,API,Industry Term Recall,9 domains (streaming -> refresh),Recall (refreshed),92.82,%,False,Streaming was 63.93%,arXiv:2610.28711 Fig 16 p.26,https://arxiv.org/abs/2610.28711
+Doubao Streaming ASR 2.0,ByteDance,2025-12-05,API,Industry Term Recall,9 domains (streaming -> refresh),Recall (refreshed),78.27,%,False,Streaming was 46.28%,arXiv:2610.28711 Fig 16 p.26,https://arxiv.org/abs/2610.28711
+Qwen-Audio-3.1-ASR-Next,Alibaba,2026-09-23,API,Speaker-Diarized ASR,4-set Macro Avg (AISHELL-4/AliMeeting/MLC-SLM/RAMC),cpWER,12.93,%,True,Lowest mean cpWER,arXiv:2610.28711 Fig 1(b) p.1,https://arxiv.org/abs/2610.28711
+Qwen-Audio-3.1-ASR,Alibaba,2026-09-23,API,Speaker-Diarized ASR,4-set Macro Avg,cpWER,14.12,%,True,,arXiv:2610.28711 Fig 1(b) p.1,https://arxiv.org/abs/2610.28711
+MOSS-Transcribe-Diarize,OpenMOSS,2026-01/07,Open-Weight (0.9B),Speaker-Diarized ASR,4-set Macro Avg,cpWER,15.13,%,True,Only open-weight in top 3,arXiv:2610.28711 Fig 1(b) p.1,https://arxiv.org/abs/2610.28711
+Muse-Voice-Transcribe-1.0,Muse,2026,API,Speaker-Diarized ASR,4-set Macro Avg,cpWER,19.27,%,True,,arXiv:2610.28711 Fig 1(b) p.1,https://arxiv.org/abs/2610.28711
+Azure MAI-Transcribe-2,Microsoft,2026,API,Speaker-Diarized ASR,4-set Macro Avg,cpWER,20.13,%,True,,arXiv:2610.28711 Fig 1(b) p.1,https://arxiv.org/abs/2610.28711
+Gemini-3.5-Transcribe,Google,2026,API,Speaker-Diarized ASR,4-set Macro Avg,cpWER,32.48,%,True,,arXiv:2610.28711 Fig 1(b) p.1,https://arxiv.org/abs/2610.28711
+Qwen3-ASR-1.7B,Alibaba Qwen,2026-01-29,Open-Weight (Apache-2.0),Internal Robustness,Dialog-Chinese Dialects (22),CER,15.94,%,True,Open-source SOTA,arXiv:2601.21337 Table 4 p.9,https://arxiv.org/abs/2601.21337
+Qwen3-ASR-0.6B,Alibaba Qwen,2026-01-29,Open-Weight (Apache-2.0),Internal Robustness,Dialog-Chinese Dialects (22),CER,18.24,%,True,Runs locally on 16GB Mac,arXiv:2601.21337 Table 4 p.9,https://arxiv.org/abs/2601.21337
+Fun-ASR-MLT-Nano,Alibaba,2025-09,Open-Weight,Internal Robustness,Dialog-Chinese Dialects (22),CER,19.41,%,True,,arXiv:2601.21337 Table 4 p.9,https://arxiv.org/abs/2601.21337
+Doubao-ASR,ByteDance,2025,API,Internal Robustness,Dialog-Chinese Dialects (22),CER,19.85,%,True,,arXiv:2601.21337 Table 4 p.9,https://arxiv.org/abs/2601.21337
+Whisper-large-v3,OpenAI,2023-11,Open-Weight,Internal Robustness,Dialog-Chinese Dialects (22),CER,44.55,%,True,,arXiv:2601.21337 Table 4 p.9,https://arxiv.org/abs/2601.21337
+GPT-4o-Transcribe,OpenAI,2025-03,API,Internal Robustness,Dialog-Chinese Dialects (22),CER,45.37,%,True,,arXiv:2601.21337 Table 4 p.9,https://arxiv.org/abs/2601.21337
+Gemini-2.5-Pro,Google,2025,API,Internal Robustness,Dialog-Chinese Dialects (22),CER,47.70,%,True,,arXiv:2601.21337 Table 4 p.9,https://arxiv.org/abs/2601.21337
+Qwen3-ASR-1.7B,Alibaba Qwen,2026-01-29,Open-Weight (Apache-2.0),Internal Robustness,Dialog-Accented English (16),WER,16.07,%,True,,arXiv:2601.21337 Table 4 p.9,https://arxiv.org/abs/2601.21337
+Qwen3-ASR-0.6B,Alibaba Qwen,2026-01-29,Open-Weight (Apache-2.0),Internal Robustness,Dialog-Accented English (16),WER,16.62,%,True,,arXiv:2601.21337 Table 4 p.9,https://arxiv.org/abs/2601.21337
+Qwen3-ASR-0.6B,Alibaba Qwen,2026-01-29,Open-Weight (Apache-2.0),Streaming vs Offline,Avg WER/CER (2s chunk),Offline/Streaming,3.48 / 4.40,%,True,TTFT 92 ms,arXiv:2601.21337 Table 8 p.11,https://arxiv.org/abs/2601.21337
+Qwen3-ASR-1.7B,Alibaba Qwen,2026-01-29,Open-Weight (Apache-2.0),Streaming vs Offline,Avg WER/CER (2s chunk),Offline/Streaming,2.69 / 3.33,%,True,,arXiv:2601.21337 Table 8 p.11,https://arxiv.org/abs/2601.21337
+FireRedASR2-LLM,Xiaohongshu,2026-03-11,"Open-Weight (Apache-2.0, 8B+)",Public ZH+Dialect-24,Avg-All-24,CER,9.67,%,True,Best overall,arXiv:2603.10420 Table 2 p.8,https://arxiv.org/abs/2603.10420
+FireRedASR2-AED,Xiaohongshu,2026-03-11,"Open-Weight (Apache-2.0, 1B+)",Public ZH+Dialect-24,Avg-All-24,CER,9.80,%,True,Compact offline champion,arXiv:2603.10420 Table 2 p.8,https://arxiv.org/abs/2603.10420
+Qwen3-ASR,Alibaba Qwen,2026-01-29,Open-Weight (Apache-2.0),Public ZH+Dialect-24,Avg-All-24,CER,10.12,%,True,,arXiv:2603.10420 Table 2 p.8,https://arxiv.org/abs/2603.10420
+Fun-ASR,Alibaba,2025-09,API,Public ZH+Dialect-24,Avg-All-24,CER,10.92,%,True,API eval 2025-11..2026-02,arXiv:2603.10420 Table 2 p.8,https://arxiv.org/abs/2603.10420
+Doubao-ASR,ByteDance,2025,API,Public ZH+Dialect-24,Avg-All-24,CER,12.98,%,True,API eval 2025-11..2026-02,arXiv:2603.10420 Table 2 p.8,https://arxiv.org/abs/2603.10420
+FireRedASR2-LLM,Xiaohongshu,2026-03-11,"Open-Weight (Apache-2.0, 8B+)",Public ZH+Dialect-24,Avg-Mandarin-4,CER,2.89,%,True,,arXiv:2603.10420 Table 2 p.8,https://arxiv.org/abs/2603.10420
+FireRedASR2-AED,Xiaohongshu,2026-03-11,"Open-Weight (Apache-2.0, 1B+)",Public ZH+Dialect-24,Avg-Mandarin-4,CER,3.05,%,True,,arXiv:2603.10420 Table 2 p.8,https://arxiv.org/abs/2603.10420
+FireRedASR2-LLM,Xiaohongshu,2026-03-11,"Open-Weight (Apache-2.0, 8B+)",Public ZH+Dialect-24,Avg-Dialect-19,CER,11.55,%,True,,arXiv:2603.10420 Table 2 p.8,https://arxiv.org/abs/2603.10420
+FireRedASR2-AED,Xiaohongshu,2026-03-11,"Open-Weight (Apache-2.0, 1B+)",Public ZH+Dialect-24,Avg-Dialect-19,CER,11.67,%,True,,arXiv:2603.10420 Table 2 p.8,https://arxiv.org/abs/2603.10420
+FireRedVAD,Xiaohongshu,2026-03-11,Open-Weight (0.6M),VAD,FLEURS-VAD-102,F1,97.57,%,False,vs Silero 95.95 / WebRTC 52.30,arXiv:2603.10420 p.1,https://arxiv.org/abs/2603.10420
+Fun-ASR (7.7B),Alibaba,2025-09-15,API,Industry Real-World,Average WER,WER,12.70,%,True,,arXiv:2509.12508 Table 2 p.9,https://arxiv.org/abs/2509.12508
+Seed-ASR,ByteDance,2024-07,API,Industry Real-World,Average WER,WER,15.95,%,True,,arXiv:2509.12508 Table 2 p.9,https://arxiv.org/abs/2509.12508
+Fun-ASR-nano (0.8B),Alibaba,2025-09-15,"Open-Weight (Apache-2.0, 0.8B)",Industry Real-World,Average WER,WER,16.72,%,True,Near commercial Seed-ASR,arXiv:2509.12508 Table 2 p.9,https://arxiv.org/abs/2509.12508
+GLM-ASR-Nano (1.5B),Zhipu AI,2025-12,"Open-Weight (Apache-2.0, 1.5B)",Industry Real-World,Average WER,WER,26.13,%,True,Weaker on broad dialects,arXiv:2509.12508 Table 2 p.9,https://arxiv.org/abs/2509.12508
+Whisper-large-v3,OpenAI,2023-11,Open-Weight,Industry Real-World,Average WER,WER,33.39,%,True,,arXiv:2509.12508 Table 2 p.9,https://arxiv.org/abs/2509.12508
+Fun-ASR,Alibaba,2025-09-15,API,Code-Switching Streaming,Test A (ZH-EN),WER,2.28,%,True,After RL (from 6.19%),arXiv:2509.12508 Table 5 p.10,https://arxiv.org/abs/2509.12508
+MOSS-Transcribe-Diarize,OpenMOSS,2026-07-09,"Open-Weight (Apache-2.0, 0.9B)",SATS Long-Form,AISHELL-4 (~40m),cpCER,15.83,%,True,CER 14.84% / delta_cp 0.99%,arXiv:2601.01554v7 Table 2 p.5,https://arxiv.org/abs/2601.01554
+Doubao Speech,ByteDance,2025,API,SATS Long-Form,AISHELL-4 (~40m),cpCER,27.86,%,True,CER 18.18% / delta_cp 9.68%,arXiv:2601.01554v7 Table 2 p.5,https://arxiv.org/abs/2601.01554
+ElevenLabs Scribe v1,ElevenLabs,2025,API,SATS Long-Form,AISHELL-4 (~40m),cpCER,37.95,%,True,CER 19.58% / delta_cp 18.36%,arXiv:2601.01554v7 Table 2 p.5,https://arxiv.org/abs/2601.01554
+Gemini 3 Pro,Google,2025-2026,API,SATS Long-Form,AISHELL-4 (~40m),cpCER,27.43,%,True,CER 22.75% / delta_cp 4.68%,arXiv:2601.01554v7 Table 2 p.5,https://arxiv.org/abs/2601.01554
+MOSS-Transcribe-Diarize,OpenMOSS,2026-07-09,"Open-Weight (Apache-2.0, 0.9B)",SATS Long-Form,AliMeeting,cpCER,22.17,%,True,CER 24.86% / delta_cp -2.69%,arXiv:2601.01554v7 Table 2 p.5,https://arxiv.org/abs/2601.01554
+Doubao Speech,ByteDance,2025,API,SATS Long-Form,AliMeeting,cpCER,37.57,%,True,CER 25.25% / delta_cp 12.31%,arXiv:2601.01554v7 Table 2 p.5,https://arxiv.org/abs/2601.01554
+MOSS-Transcribe-Diarize,OpenMOSS,2026-07-09,"Open-Weight (Apache-2.0, 0.9B)",SATS Long-Form,Podcast,cpCER,7.37,%,True,CER 5.97% / delta_cp 1.40%,arXiv:2601.01554v7 Table 2 p.5,https://arxiv.org/abs/2601.01554
+MOSS-Transcribe-Diarize,OpenMOSS,2026-07-09,"Open-Weight (Apache-2.0, 0.9B)",SATS Short Overlap,Movies,cpCER,12.76,%,True,CER 6.36% / delta_cp 6.40%,arXiv:2601.01554v7 Table 2 p.5,https://arxiv.org/abs/2601.01554
+Moonshine v2 Tiny (34M),Moonshine AI,2026-02-12,Open-Weight,On-Device Mac M3 (EN),Live Speech,Latency,50,ms,True,8.03% CPU load,arXiv:2602.12241 Table 2 p.6,https://arxiv.org/abs/2602.12241
+Moonshine v2 Small (123M),Moonshine AI,2026-02-12,Open-Weight,On-Device Mac M3 (EN),Live Speech,Latency,148,ms,True,17.97% CPU load,arXiv:2602.12241 Table 2 p.6,https://arxiv.org/abs/2602.12241
+Moonshine v2 Medium (245M),Moonshine AI,2026-02-12,Open-Weight,On-Device Mac M3 (EN),Live Speech,Latency,258,ms,True,28.95% CPU load,arXiv:2602.12241 Table 2 p.6,https://arxiv.org/abs/2602.12241
+Whisper Large v3,OpenAI,2023-11,Open-Weight,On-Device Mac M3 (EN),Live Speech,Latency,11286,ms,True,330.65% CPU load,arXiv:2602.12241 Table 2 p.6,https://arxiv.org/abs/2602.12241
+Moonshine v2 Tiny (34M),Moonshine AI,2026-02-12,Open-Weight,Open ASR (EN),8-dataset avg,WER,12.01,%,True,English only,arXiv:2602.12241 Table 3 p.6,https://arxiv.org/abs/2602.12241
+Moonshine v2 Small (123M),Moonshine AI,2026-02-12,Open-Weight,Open ASR (EN),8-dataset avg,WER,7.84,%,True,English only,arXiv:2602.12241 Table 3 p.6,https://arxiv.org/abs/2602.12241
+Moonshine v2 Medium (245M),Moonshine AI,2026-02-12,Open-Weight,Open ASR (EN),8-dataset avg,WER,6.65,%,True,English only,arXiv:2602.12241 Table 3 p.6,https://arxiv.org/abs/2602.12241
+FireRedAudio (9B),Xiaohongshu,2026-08-25,"Open-Weight (Apache-2.0, 9B)",Unified Audio ASR,LibriSpeech-clean,WER,0.67,%,True,Best in Table 4,arXiv:2608.24168v2 Table 4 p.11,https://arxiv.org/abs/2608.24168
+FireRedAudio (9B),Xiaohongshu,2026-08-25,"Open-Weight (Apache-2.0, 9B)",Unified Audio ASR,FLEURS-en,WER,2.53,%,True,Best in Table 4,arXiv:2608.24168v2 Table 4 p.11,https://arxiv.org/abs/2608.24168
+FireRedAudio (9B),Xiaohongshu,2026-08-25,"Open-Weight (Apache-2.0, 9B)",Unified Audio ASR,FLEURS-zh,CER,3.14,%,True,,arXiv:2608.24168v2 Table 4 p.11,https://arxiv.org/abs/2608.24168
+FireRedAudio (9B),Xiaohongshu,2026-08-25,"Open-Weight (Apache-2.0, 9B)",Unified Audio ASR,FLEURS-102 avg,Macro-Avg,14.94,%,True,Best in Table 4 (PDF header typo 1024),arXiv:2608.24168v2 Table 4 p.11,https://arxiv.org/abs/2608.24168
+FireRedAudio (9B),Xiaohongshu,2026-08-25,"Open-Weight (Apache-2.0, 9B)",Unified Audio ASR,AISHELL-1,CER,0.71,%,True,,arXiv:2608.24168v2 Table 4 p.11,https://arxiv.org/abs/2608.24168
+FireRedAudio (9B),Xiaohongshu,2026-08-25,"Open-Weight (Apache-2.0, 9B)",Unified Audio ASR,WenetSpeech Net | Meeting,CER,5.18 / 5.33,%,True,,arXiv:2608.24168v2 Table 4 p.11,https://arxiv.org/abs/2608.24168
+FireRedAudio (9B),Xiaohongshu,2026-08-25,"Open-Weight (Apache-2.0, 9B)",Audio Understanding,MMAU test-mini / MMSU,Accuracy,82.0 / 83.3,%,False,Best in Table 3,arXiv:2608.24168v2 Table 3 p.11,https://arxiv.org/abs/2608.24168
+Seed ASR 2.5,ByteDance,2026-12,API,AA-WER v2.2 (Non-Streaming),AA-AgentTalk(50%)+VoxPopuli(25%)+Earnings22(25%),WER,1.59,%,True,#1 overall Dec 2026; ~28x RT; English-weighted,Artificial Analysis STT Leaderboard (Dec 2026),https://artificialanalysis.ai/speech-to-text
+StepAudio 3 ASR,StepFun,2026-09-15,API,AA-WER (Launch Report),Non-Streaming WER,WER,1.70,%,True,Tied #1 at Sep 2026 launch (vendor-cited),StepAudio 3 launch / AA report (Sep 2026),https://artificialanalysis.ai/speech-to-text
+ElevenLabs Scribe v3,ElevenLabs,2026,API,AA-WER v2.2 (Non-Streaming),AA-AgentTalk(50%)+VoxPopuli(25%)+Earnings22(25%),WER,1.87,%,True,Dec 2026 snapshot,Artificial Analysis STT Leaderboard (Dec 2026),https://artificialanalysis.ai/speech-to-text
+MAI-Transcribe-2.5,Microsoft,2026,API,AA-WER v2.2 (Non-Streaming),AA-AgentTalk(50%)+VoxPopuli(25%)+Earnings22(25%),WER,1.88,%,True,Dec 2026 snapshot,Artificial Analysis STT Leaderboard (Dec 2026),https://artificialanalysis.ai/speech-to-text
+Voxtral Small Transcribe 3.1,Mistral AI,2026-12-21,API,AA-WER v2.2 (Non-Streaming),AA-AgentTalk(50%)+VoxPopuli(25%)+Earnings22(25%),WER,1.96,%,True,54 languages offline,Artificial Analysis STT Leaderboard (Dec 2026),https://artificialanalysis.ai/speech-to-text
+Voxtral Mini Transcribe 3.1,Mistral AI,2026-12-21,API,AA-WER v2.2 (Non-Streaming),AA-AgentTalk(50%)+VoxPopuli(25%)+Earnings22(25%),WER,1.98,%,True,Dec 2026 snapshot,Artificial Analysis STT Leaderboard (Dec 2026),https://artificialanalysis.ai/speech-to-text
+SOV-Transcribe-1,Salesforce,2026,Open-Weight,AA-WER v2.2 (Non-Streaming),AA-AgentTalk(50%)+VoxPopuli(25%)+Earnings22(25%),WER,2.17,%,True,Top open-weight on AA Dec 2026,Artificial Analysis STT Leaderboard (Dec 2026),https://artificialanalysis.ai/speech-to-text
