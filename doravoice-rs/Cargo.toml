@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/core",
+  "crates/os",
+  "apps/cli",
+  "apps/desktop",
+]
+
+# Adapted from anomalyco/hex (MIT): compact dev profile to keep target/debug small on SSDs.
+[profile.dev]
+debug = "line-tables-only"
+incremental = true
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

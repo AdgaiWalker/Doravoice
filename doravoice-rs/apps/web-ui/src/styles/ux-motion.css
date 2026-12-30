@@ -1,0 +1,580 @@
+/* ==========================================================================
+   DoraVoice v3.0 Physics, Optics & Adaptive Surface Spec
+   Built directly on minimal-ux-motion-guard/assets/ui-motion-spec.css
+   Zero external dependencies. Zero Emoji. Zero layout transitions.
+   ========================================================================== */
+
+:root {
+  /* 1. Five-tier duration scale */
+  --ux-dur-fast: 60ms;
+  --ux-dur-snap: 120ms;
+  --ux-dur-base: 200ms;
+  --ux-dur-sheet: 240ms;
+  --ux-dur-slow: 450ms;
+
+  /* 2. Physical easing curves & 15-stop harmonic spring */
+  --ux-ease-swift: cubic-bezier(0.16, 1, 0.3, 1);
+  --ux-ease-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ux-ease-snap: cubic-bezier(0.32, 0.72, 0, 1);
+  --ux-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ux-ease-spring: linear(
+    0, .2459, .6526, .9468, 1.0764, 1.0915, 1.0585, 1.0219,
+    .9993, .9914, .9921, .9957, .9988, 1.0004, 1
+  );
+
+  /* 3. Retina hairline & concentric radius */
+  --ux-ring-hairline: 1px;
+  --ux-radius-inner: 8px;
+  --ux-radius-gap: 4px;
+  --ux-radius-outer: calc(var(--ux-radius-inner) + var(--ux-radius-gap));
+
+  /* 4. Adaptive brand-neutral canvas tokens (Light default) */
+  --dv-canvas: #fafaf9;
+  --dv-surface-tint: rgba(15, 23, 42, 0.035);
+  --dv-surface-hover: rgba(15, 23, 42, 0.06);
+  --dv-ink: #0f172a;
+  --dv-ink-muted: #475569;
+  --dv-ink-subtle: #64748b;
+  --dv-accent: #059669;
+  --dv-accent-ink: #ffffff;
+  --dv-accent-soft: rgba(5, 150, 105, 0.12);
+  --dv-danger: #e11d48;
+  --dv-warn: #d97706;
+  --dv-pill-bg: rgba(255, 255, 255, 0.88);
+  --dv-pill-ink: #0f172a;
+  --dv-pill-muted: #64748b;
+  --dv-pill-ring: 0 0 0 1px rgba(15, 23, 42, 0.10);
+  --dv-orb-bg: #10b981;
+  --dv-orb-bg-locked: #059669;
+  --dv-orb-ink: #ffffff;
+  --dv-orb-ring: 0 0 0 1px rgba(255, 255, 255, 0.28), 0 8px 20px rgba(5, 150, 105, 0.34);
+  --dv-orb-ripple: rgba(16, 185, 129, 0.36);
+
+  --ux-border-subtle: rgba(15, 23, 42, 0.10);
+  --ux-shadow-popover:
+    0 0 0 1px rgba(15, 23, 42, 0.08),
+    0 8px 24px rgba(15, 23, 42, 0.12),
+    0 2px 6px rgba(15, 23, 42, 0.06);
+
+  /* 5. Scroll-fade & skeleton defaults */
+  --ux-scroll-fade-size: 28px;
+  --ux-scroll-fade-top-raw: 0px;
+  --ux-scroll-fade-bottom-raw: 0px;
+  --ux-scroll-fade-top-on: 1;
+  --ux-scroll-fade-bottom-on: 1;
+  --ux-scroll-fade-y-active: 0;
+  --ux-scroll-fade-top: 0px;
+  --ux-scroll-fade-bottom: 0px;
+
+  --ux-skel-i: 0;
+  --ux-skeleton-base: rgba(15, 23, 42, 0.05);
+  --ux-skeleton-sheen: rgba(15, 23, 42, 0.05);
+}
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx), (resolution >= 2x) {
+  :root {
+    --ux-ring-hairline: 0.5px;
+  }
+}
+@media (-webkit-min-device-pixel-ratio: 3), (min-resolution: 3dppx), (resolution >= 3x) {
+  :root {
+    --ux-ring-hairline: calc(1px / 3);
+  }
+}
+
+/* Dark mode: invert outer ring into inner top-edge bevel */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not([data-mode="light"]) {
+    --dv-canvas: #0b0f14;
+    --dv-surface-tint: rgba(255, 255, 255, 0.045);
+    --dv-surface-hover: rgba(255, 255, 255, 0.085);
+    --dv-ink: #f1f5f9;
+    --dv-ink-muted: #94a3b8;
+    --dv-ink-subtle: #64748b;
+    --dv-accent: #10b981;
+    --dv-accent-ink: #052e16;
+    --dv-accent-soft: rgba(16, 185, 129, 0.14);
+    --dv-danger: #f43f5e;
+    --dv-warn: #f59e0b;
+    --dv-pill-bg: rgba(15, 23, 32, 0.92);
+    --dv-pill-ink: #f8fafc;
+    --dv-pill-muted: #94a3b8;
+    --dv-pill-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    --dv-orb-bg: #10b981;
+    --dv-orb-bg-locked: #059669;
+    --dv-orb-ink: #ffffff;
+    --dv-orb-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 10px 24px rgba(0, 0, 0, 0.50);
+    --dv-orb-ripple: rgba(16, 185, 129, 0.42);
+
+    --ux-border-subtle: rgba(255, 255, 255, 0.10);
+    --ux-shadow-popover:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.10),
+      0 12px 32px rgba(0, 0, 0, 0.58),
+      0 2px 8px rgba(0, 0, 0, 0.42);
+    --ux-skeleton-base: rgba(255, 255, 255, 0.075);
+    --ux-skeleton-sheen: rgba(255, 255, 255, 0.075);
+  }
+}
+
+/* Borderless stage shell (TB-01 compliance) */
+.dv-stage-shell {
+  min-height: 100dvh;
+  background-color: var(--dv-canvas);
+  color: var(--dv-ink);
+  border: none;
+  box-shadow: none;
+}
+
+.dv-main-surface {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.dv-divider {
+  border-bottom: var(--ux-ring-hairline) solid var(--ux-border-subtle);
+}
+
+.dv-divider-top {
+  border-top: var(--ux-ring-hairline) solid var(--ux-border-subtle);
+}
+
+.dv-subtle-btn {
+  background-color: var(--dv-surface-tint);
+  color: var(--dv-ink);
+  transition:
+    background-color var(--ux-dur-snap) var(--ux-ease-out),
+    opacity var(--ux-dur-snap) var(--ux-ease-out),
+    transform var(--ux-dur-slow) var(--ux-ease-spring);
+}
+.dv-subtle-btn:hover {
+  background-color: var(--dv-surface-hover);
+}
+.dv-subtle-btn:active {
+  transform: scale(0.975);
+  transition: transform var(--ux-dur-fast) ease-out;
+}
+
+.dv-ghost-btn {
+  background: transparent;
+  color: var(--dv-ink-muted);
+  transition:
+    background-color var(--ux-dur-snap) var(--ux-ease-out),
+    color var(--ux-dur-snap) var(--ux-ease-out);
+}
+.dv-ghost-btn:hover {
+  background-color: var(--dv-surface-tint);
+  color: var(--dv-ink);
+}
+
+.dv-tab-btn {
+  color: var(--dv-ink-muted);
+  background: transparent;
+  transition:
+    color var(--ux-dur-snap) var(--ux-ease-out),
+    background-color var(--ux-dur-snap) var(--ux-ease-out);
+}
+.dv-tab-btn[aria-selected="true"] {
+  color: var(--dv-ink);
+  background-color: var(--dv-surface-tint);
+}
+
+.dv-input {
+  background-color: var(--dv-surface-tint);
+  color: var(--dv-ink);
+  border: var(--ux-ring-hairline) solid var(--ux-border-subtle);
+  border-radius: var(--ux-radius-inner);
+  transition: border-color var(--ux-dur-snap) var(--ux-ease-out);
+}
+.dv-input::placeholder {
+  color: var(--dv-ink-subtle);
+}
+.dv-input:focus {
+  outline: none;
+  border-color: var(--dv-accent);
+}
+.dv-input[aria-invalid="true"] {
+  border-color: var(--dv-danger);
+}
+
+/* Asymmetric press clutch (.ux-btn-squish) */
+.ux-btn-squish {
+  transform-origin: 50%;
+  transition: transform var(--ux-dur-slow) var(--ux-ease-spring);
+}
+.ux-btn-squish:active,
+:active > .ux-btn-squish {
+  transform: scale(0.975);
+  transition: transform var(--ux-dur-fast) ease-out;
+}
+
+.ux-hairline {
+  border-width: var(--ux-ring-hairline);
+}
+
+.ux-popover {
+  box-shadow: var(--ux-shadow-popover);
+  border-radius: var(--ux-radius-outer);
+}
+
+.ux-single-stroke,
+[data-ux-single-stroke] {
+  border: var(--ux-ring-hairline) solid var(--ux-border-subtle);
+  border-radius: var(--ux-radius-outer);
+}
+.ux-single-stroke :is(button, .btn, [role="button"], .ux-chip),
+[data-ux-single-stroke] :is(button, .btn, [role="button"], .ux-chip) {
+  border: none;
+}
+
+.ux-tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Draggable 52pt emerald green floating orb & frosted side bubble (WeChat parity) */
+.dv-orb-shell {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  cursor: grab;
+}
+.dv-orb-shell:active {
+  cursor: grabbing;
+}
+
+.dv-orb-btn {
+  position: relative;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--dv-orb-bg);
+  color: var(--dv-orb-ink);
+  box-shadow: var(--dv-orb-ring);
+  transition:
+    transform var(--ux-dur-snap) var(--ux-ease-out),
+    background-color var(--ux-dur-snap) var(--ux-ease-out),
+    opacity var(--ux-dur-base) var(--ux-ease-swift);
+}
+.dv-orb-btn[data-locked="true"] {
+  background-color: var(--dv-orb-bg-locked);
+}
+.dv-orb-btn[data-state="settling"] {
+  background-color: var(--dv-warn);
+}
+.dv-orb-btn[data-state="fallback"] {
+  background-color: var(--dv-accent);
+}
+
+.dv-orb-ripple {
+  position: absolute;
+  inset: -4px;
+  z-index: 1;
+  border-radius: 9999px;
+  border: 2px solid var(--dv-orb-ripple);
+  pointer-events: none;
+  animation: dv-orb-ripple-pulse 1.6s var(--ux-ease-out) infinite;
+}
+
+@keyframes dv-orb-ripple-pulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+}
+
+.dv-orb-bubble {
+  max-width: 344px;
+  background-color: var(--dv-pill-bg);
+  color: var(--dv-pill-ink);
+  box-shadow: var(--dv-pill-ring);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border-radius: 14px;
+  padding: 8px 12px;
+  transition:
+    opacity var(--ux-dur-base) var(--ux-ease-swift),
+    transform var(--ux-dur-base) var(--ux-ease-swift);
+}
+
+.dv-orb-lock-dot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 3;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--dv-warn);
+  box-shadow: 0 0 0 2px var(--dv-orb-ink);
+}
+
+.dv-wave-bar {
+  width: 3px;
+  height: 18px;
+  border-radius: 999px;
+  background-color: var(--dv-orb-ink);
+  transform-origin: center;
+  will-change: transform;
+  transition: transform var(--ux-dur-fast) var(--ux-ease-out);
+}
+
+.dv-dot-pulse {
+  animation: dv-dot-pulse 1.2s var(--ux-ease-out) infinite;
+}
+
+@keyframes dv-dot-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.72);
+    opacity: 0.55;
+  }
+}
+
+/* Accessible >= 36x44 toggle switch (P1-2 fix) */
+.dv-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  min-width: 44px;
+  padding: 0 4px;
+  background: transparent;
+  cursor: pointer;
+}
+.dv-switch-track {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: var(--dv-surface-hover);
+  transition: background-color var(--ux-dur-snap) var(--ux-ease-out);
+}
+.dv-switch[aria-checked="true"] .dv-switch-track {
+  background-color: var(--dv-accent);
+}
+.dv-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform var(--ux-dur-snap) var(--ux-ease-swift);
+}
+.dv-switch[aria-checked="true"] .dv-switch-thumb {
+  transform: translateX(16px);
+}
+
+/* 7-stop perceptual gamma scroll fade */
+@property --ux-scroll-fade-size       { syntax: "<length>"; inherits: false; initial-value: 28px; }
+@property --ux-scroll-fade-top-raw    { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --ux-scroll-fade-bottom-raw { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --ux-scroll-fade-top-on     { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --ux-scroll-fade-bottom-on  { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --ux-scroll-fade-y-active   { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --ux-scroll-fade-top        { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --ux-scroll-fade-bottom     { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes ux-scroll-fade-top {
+  0%   { --ux-scroll-fade-top-raw: 0px; }
+  100% { --ux-scroll-fade-top-raw: var(--ux-scroll-fade-size); }
+}
+@keyframes ux-scroll-fade-bottom {
+  0%   { --ux-scroll-fade-bottom-raw: var(--ux-scroll-fade-size); }
+  100% { --ux-scroll-fade-bottom-raw: 0px; }
+}
+@keyframes ux-scroll-fade-y-active {
+  0%, 100% { --ux-scroll-fade-y-active: 1; }
+}
+
+.ux-scroll-fade-y {
+  scroll-padding-block:
+    calc(var(--ux-scroll-fade-size) * var(--ux-scroll-fade-top-on))
+    calc(var(--ux-scroll-fade-size) * var(--ux-scroll-fade-bottom-on));
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 0, 0, 0.05) calc(var(--ux-scroll-fade-size) * 0.15),
+    rgba(0, 0, 0, 0.15) calc(var(--ux-scroll-fade-size) * 0.30),
+    rgba(0, 0, 0, 0.30) calc(var(--ux-scroll-fade-size) * 0.45),
+    rgba(0, 0, 0, 0.50) calc(var(--ux-scroll-fade-size) * 0.60),
+    rgba(0, 0, 0, 0.70) calc(var(--ux-scroll-fade-size) * 0.75),
+    rgba(0, 0, 0, 0.85) calc(var(--ux-scroll-fade-size) * 0.87),
+    #000 var(--ux-scroll-fade-size),
+    #000 calc(100% - var(--ux-scroll-fade-size)),
+    rgba(0, 0, 0, 0.85) calc(100% - var(--ux-scroll-fade-size) * 0.87),
+    rgba(0, 0, 0, 0.70) calc(100% - var(--ux-scroll-fade-size) * 0.75),
+    rgba(0, 0, 0, 0.50) calc(100% - var(--ux-scroll-fade-size) * 0.60),
+    rgba(0, 0, 0, 0.30) calc(100% - var(--ux-scroll-fade-size) * 0.45),
+    rgba(0, 0, 0, 0.15) calc(100% - var(--ux-scroll-fade-size) * 0.30),
+    rgba(0, 0, 0, 0.05) calc(100% - var(--ux-scroll-fade-size) * 0.15),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 0, 0, 0.05) calc(var(--ux-scroll-fade-size) * 0.15),
+    rgba(0, 0, 0, 0.15) calc(var(--ux-scroll-fade-size) * 0.30),
+    rgba(0, 0, 0, 0.30) calc(var(--ux-scroll-fade-size) * 0.45),
+    rgba(0, 0, 0, 0.50) calc(var(--ux-scroll-fade-size) * 0.60),
+    rgba(0, 0, 0, 0.70) calc(var(--ux-scroll-fade-size) * 0.75),
+    rgba(0, 0, 0, 0.85) calc(var(--ux-scroll-fade-size) * 0.87),
+    #000 var(--ux-scroll-fade-size),
+    #000 calc(100% - var(--ux-scroll-fade-size)),
+    rgba(0, 0, 0, 0.85) calc(100% - var(--ux-scroll-fade-size) * 0.87),
+    rgba(0, 0, 0, 0.70) calc(100% - var(--ux-scroll-fade-size) * 0.75),
+    rgba(0, 0, 0, 0.50) calc(100% - var(--ux-scroll-fade-size) * 0.60),
+    rgba(0, 0, 0, 0.30) calc(100% - var(--ux-scroll-fade-size) * 0.45),
+    rgba(0, 0, 0, 0.15) calc(100% - var(--ux-scroll-fade-size) * 0.30),
+    rgba(0, 0, 0, 0.05) calc(100% - var(--ux-scroll-fade-size) * 0.15),
+    transparent
+  );
+}
+
+@supports (animation-timeline: scroll()) {
+  .ux-scroll-fade-y {
+    --ux-scroll-fade-top: calc(var(--ux-scroll-fade-top-raw) * var(--ux-scroll-fade-y-active) * var(--ux-scroll-fade-top-on));
+    --ux-scroll-fade-bottom: calc(var(--ux-scroll-fade-bottom-raw) * var(--ux-scroll-fade-y-active) * var(--ux-scroll-fade-bottom-on));
+    animation-name: ux-scroll-fade-top, ux-scroll-fade-bottom, ux-scroll-fade-y-active;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both, both, none;
+    animation-timeline: scroll(self);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(0, 0, 0, 0.05) calc(var(--ux-scroll-fade-top) * 0.15),
+      rgba(0, 0, 0, 0.15) calc(var(--ux-scroll-fade-top) * 0.30),
+      rgba(0, 0, 0, 0.30) calc(var(--ux-scroll-fade-top) * 0.45),
+      rgba(0, 0, 0, 0.50) calc(var(--ux-scroll-fade-top) * 0.60),
+      rgba(0, 0, 0, 0.70) calc(var(--ux-scroll-fade-top) * 0.75),
+      rgba(0, 0, 0, 0.85) calc(var(--ux-scroll-fade-top) * 0.87),
+      #000 var(--ux-scroll-fade-top),
+      #000 calc(100% - var(--ux-scroll-fade-bottom)),
+      rgba(0, 0, 0, 0.85) calc(100% - var(--ux-scroll-fade-bottom) * 0.87),
+      rgba(0, 0, 0, 0.70) calc(100% - var(--ux-scroll-fade-bottom) * 0.75),
+      rgba(0, 0, 0, 0.50) calc(100% - var(--ux-scroll-fade-bottom) * 0.60),
+      rgba(0, 0, 0, 0.30) calc(100% - var(--ux-scroll-fade-bottom) * 0.45),
+      rgba(0, 0, 0, 0.15) calc(100% - var(--ux-scroll-fade-bottom) * 0.30),
+      rgba(0, 0, 0, 0.05) calc(100% - var(--ux-scroll-fade-bottom) * 0.15),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(0, 0, 0, 0.05) calc(var(--ux-scroll-fade-top) * 0.15),
+      rgba(0, 0, 0, 0.15) calc(var(--ux-scroll-fade-top) * 0.30),
+      rgba(0, 0, 0, 0.30) calc(var(--ux-scroll-fade-top) * 0.45),
+      rgba(0, 0, 0, 0.50) calc(var(--ux-scroll-fade-top) * 0.60),
+      rgba(0, 0, 0, 0.70) calc(var(--ux-scroll-fade-top) * 0.75),
+      rgba(0, 0, 0, 0.85) calc(var(--ux-scroll-fade-top) * 0.87),
+      #000 var(--ux-scroll-fade-top),
+      #000 calc(100% - var(--ux-scroll-fade-bottom)),
+      rgba(0, 0, 0, 0.85) calc(100% - var(--ux-scroll-fade-bottom) * 0.87),
+      rgba(0, 0, 0, 0.70) calc(100% - var(--ux-scroll-fade-bottom) * 0.75),
+      rgba(0, 0, 0, 0.50) calc(100% - var(--ux-scroll-fade-bottom) * 0.60),
+      rgba(0, 0, 0, 0.30) calc(100% - var(--ux-scroll-fade-bottom) * 0.45),
+      rgba(0, 0, 0, 0.15) calc(100% - var(--ux-scroll-fade-bottom) * 0.30),
+      rgba(0, 0, 0, 0.05) calc(100% - var(--ux-scroll-fade-bottom) * 0.15),
+      transparent
+    );
+  }
+}
+
+/* Skeleton ground truth (2s / linear / 105deg + RTL reverse) */
+@keyframes ux-skeleton-sweep {
+  0%   { transform: translate(-100%); }
+  100% { transform: translate(100%); }
+}
+@keyframes ux-skeleton-breathe {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.6; }
+}
+
+.ux-skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ux-radius-inner);
+  background-color: var(--ux-skeleton-base);
+}
+.ux-skeleton[data-motion="wave"] {
+  animation: ux-skeleton-breathe 2s ease-in-out calc(var(--ux-skel-i, 0) * 90ms) infinite;
+}
+.ux-skeleton[data-motion="lockstep"] {
+  animation: ux-skeleton-breathe 2s ease-in-out infinite;
+}
+.ux-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(-100%);
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    var(--ux-skeleton-sheen) 50%,
+    transparent 65%
+  );
+  animation: ux-skeleton-sweep 2s linear infinite backwards;
+  pointer-events: none;
+}
+:dir(rtl) .ux-skeleton::after,
+[dir="rtl"] .ux-skeleton::after {
+  background-image: linear-gradient(
+    255deg,
+    transparent 35%,
+    var(--ux-skeleton-sheen) 50%,
+    transparent 65%
+  );
+  animation-direction: reverse;
+}
+
+/* Reduced motion safeguards */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ux-dur-fast: 0ms;
+    --ux-dur-snap: 0ms;
+    --ux-dur-base: 0ms;
+    --ux-dur-sheet: 0ms;
+    --ux-dur-slow: 0ms;
+  }
+  .ux-btn-squish,
+  .ux-btn-squish:active,
+  :active > .ux-btn-squish,
+  .dv-subtle-btn,
+  .dv-subtle-btn:active,
+  .dv-wave-bar,
+  .dv-orb-btn,
+  .dv-orb-bubble,
+  .dv-switch-track,
+  .dv-switch-thumb {
+    transition: none;
+    transform: none;
+  }
+  .dv-orb-ripple,
+  .dv-dot-pulse {
+    animation: none;
+    display: none;
+  }
+  .ux-skeleton[data-motion] {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+  .ux-skeleton::after {
+    display: none;
+  }
+}
