@@ -1,0 +1,8 @@
+node_modules/
+dist/
+acceptance-report.json
+.DS_Store
+*.tsbuildinfo
+.doravoice/
+.personal-context/
+*.log

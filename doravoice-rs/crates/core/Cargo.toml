@@ -1,0 +1,26 @@
+[package]
+name = "dv-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Cross-platform pure-Rust core for DoraVoice (storage, protocol, events, audio archive, config, context-gated memory.md, styles + AbstainGate, adaptive VAD)"
+
+[features]
+default = []
+sqlite = ["dep:rusqlite"]
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+fast2s = "0.3"
+hex = "0.4"
+opus1 = "0.3"
+regex = "1"
+rusqlite = { version = "0.32", features = ["bundled"], optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+symphonia = { version = "0.6", default-features = false, features = ["wav", "ogg", "pcm", "vorbis", "isomp4", "aac", "alac"] }
+thiserror = "2"
+
+[dev-dependencies]
+tempfile = "3"

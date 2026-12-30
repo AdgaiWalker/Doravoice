@@ -1,0 +1,21 @@
+repo,vendor_or_org,category,stars_2026_12_29,last_pushed,license,key_models_or_role,url
+modelscope/FunASR,Alibaba / ModelScope,Domestic Open-Source ASR,21499,2026-12-28,MIT,"Industrial ASR toolkit (Paraformer, SenseVoice, Fun-ASR-Nano)",https://github.com/modelscope/FunASR
+QwenAudio/SenseVoice,Alibaba QwenAudio,Domestic Open-Source ASR,10016,2026-12-28,MIT,SenseVoice-Small (~230M) fast multilingual+emotion ASR,https://github.com/QwenAudio/SenseVoice
+MoonshotAI/Kimi-Audio,Moonshot AI,Domestic Open-Source Audio LLM,4756,2025-06-21,Unspecified,Kimi-Audio 7B unified audio foundation model,https://github.com/MoonshotAI/Kimi-Audio
+QwenLM/Qwen3-ASR,Alibaba Qwen,Domestic Open-Source ASR,4085,2026-06-26,Apache-2.0,Qwen3-ASR-0.6B/1.7B + ForcedAligner-0.6B (52 langs/dialects),https://github.com/QwenLM/Qwen3-ASR
+OpenMOSS/MOSS-Transcribe-Diarize,OpenMOSS / Fudan,Domestic Open-Source Diarized ASR,2380,2026-10-21,Apache-2.0,0.9B end-to-end 90-min SATS meeting transcription,https://github.com/OpenMOSS/MOSS-Transcribe-Diarize
+FireRedTeam/FireRedAudio,Xiaohongshu FireRedTeam,Domestic Open-Source Audio LLM,1907,2026-09-08,Apache-2.0,9B unified ASR + understanding + TTS + editing,https://github.com/FireRedTeam/FireRedAudio
+QwenAudio/Fun-ASR,Alibaba QwenAudio,Domestic Open-Source ASR,1650,2026-12-28,Apache-2.0,Fun-ASR-Nano (0.8B) streaming/offline LLM-ASR,https://github.com/QwenAudio/Fun-ASR
+stepfun-ai/Step-Audio2,StepFun,Domestic Open-Source Audio LLM,1531,2026-03-16,Apache-2.0,Step-Audio 2 mini (prior gen to API-only StepAudio 3),https://github.com/stepfun-ai/Step-Audio2
+XiaomiMiMo/MiMo-Audio,Xiaomi MiMo,Domestic Open-Source Audio LLM,1098,2026-12-01,Apache-2.0,MiMo-Audio-7B end-to-end ICL audio model,https://github.com/XiaomiMiMo/MiMo-Audio
+zai-org/GLM-ASR,Zhipu AI (Z.ai),Domestic Open-Source ASR,873,2026-03-06,Apache-2.0,GLM-ASR-Nano-2512 (1.5B) Cantonese & quiet speech,https://github.com/zai-org/GLM-ASR
+FireRedTeam/FireRedASR2S,Xiaohongshu FireRedTeam,Domestic Open-Source ASR,764,2026-06-02,Apache-2.0,FireRedASR2-LLM/AED + FireRedVAD 0.6M + FireRedPunc,https://github.com/FireRedTeam/FireRedASR2S
+stepfun-ai/Step-Audio-R1,StepFun,Domestic Open-Source Audio LLM,704,2026-04-29,Apache-2.0,Step-Audio-R1/R1.1 audio reasoning model,https://github.com/stepfun-ai/Step-Audio-R1
+XiaomiMiMo/MiMo-V2.5-ASR,Xiaomi MiMo,Domestic Open-Source ASR,354,2026-12-01,Apache-2.0,8B ZH/EN/dialect/lyrics/noisy ASR (GGUF/FP8/MLX),https://github.com/XiaomiMiMo/MiMo-V2.5-ASR
+ggml-org/whisper.cpp,ggml-org,Edge / Local Inference Engine,56548,2026-12-11,MIT,C/C++ quantized Whisper inference (Metal/CoreML),https://github.com/ggml-org/whisper.cpp
+SYSTRAN/faster-whisper,SYSTRAN,Edge / Local Inference Engine,27912,2026-12-21,MIT,CTranslate2 Whisper acceleration,https://github.com/SYSTRAN/faster-whisper
+k2-fsa/sherpa-onnx,k2-fsa,Edge / Local Inference Engine,16955,2026-12-28,Apache-2.0,Cross-platform ONNX streaming ASR (used by DoraVoice),https://github.com/k2-fsa/sherpa-onnx
+moonshine-ai/moonshine,Moonshine AI,Edge / Open-Source ASR,11792,2026-11-10,Custom/See repo,Moonshine v2 (34M/123M/245M) ergodic streaming (EN),https://github.com/moonshine-ai/moonshine
+Neywa-Labs/mlx-audio,Neywa-Labs (ex Blaizzy),Edge / Local Inference Engine,8541,2026-12-22,MIT,Apple Silicon MLX native audio/ASR runtime,https://github.com/Neywa-Labs/mlx-audio
+SpeechColab/Leaderboard,SpeechColab / Tsinghua,Benchmark & Evaluation,557,2025-03-29,Unspecified,SpeechIO standardized ZH/EN ASR leaderboard (mTER),https://github.com/SpeechColab/Leaderboard
+huggingface/open_asr_leaderboard,Hugging Face,Benchmark & Evaluation,296,2026-12-28,Apache-2.0,Global Open ASR Leaderboard evaluation suite (WER+RTFx),https://github.com/huggingface/open_asr_leaderboard

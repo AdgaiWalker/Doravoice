@@ -1,0 +1,47 @@
+[package]
+name = "doravoice-desktop"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "DoraVoice Tauri v2 desktop shell, self-reexec ASR worker supervisor, and embedded axum gateway"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[[bin]]
+name = "doravoice"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+dv-core = { path = "../../crates/core", features = ["sqlite"] }
+dv-os = { path = "../../crates/os" }
+
+axum = { version = "0.8", features = ["ws", "multipart"] }
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+futures-util = "0.3"
+getrandom = "0.4"
+hex = "0.4"
+rodio = { version = "0.20", default-features = false }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tauri = { version = "2", features = ["tray-icon", "macos-private-api"] }
+tauri-plugin-global-shortcut = "2"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "time", "process", "io-util", "signal"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+tokio-tungstenite = { version = "0.26", default-features = false, features = ["connect", "handshake"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+webpki-roots = "0.26"
+
+[dev-dependencies]
+futures-util = "0.3"
+tempfile = "3"
+tower = { version = "0.5", features = ["util"] }

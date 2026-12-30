@@ -1,0 +1,12 @@
+{
+  "name": "@doravoice/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "doravoice": "./src/index.ts"
+  },
+  "dependencies": {
+    "@doravoice/core": "workspace:*"
+  }
+}

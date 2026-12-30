@@ -1,0 +1,21 @@
+[package]
+name = "dv-os"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Honest asymmetric OS adapter layer (macOS deep impl + Windows Day-1 compile-checked stubs)"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+cpal = "0.15"
+rtrb = "0.3"
+coreaudio-sys = "0.2"
+core-foundation = "0.10"
+core-graphics = "0.24"
+security-framework = "3.7"
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", features = ["NSString", "NSArray", "NSData", "NSObjCRuntime", "NSThread", "NSRunLoop", "NSDate", "NSGeometry"] }
+objc2-app-kit = { version = "0.3", features = ["NSWorkspace", "NSRunningApplication", "NSPasteboard", "NSPasteboardItem", "NSScreen", "NSColor", "NSWindow", "NSPanel", "NSView", "NSApplication", "NSResponder", "NSGraphics", "NSEvent"] }
+dispatch2 = "0.3"
