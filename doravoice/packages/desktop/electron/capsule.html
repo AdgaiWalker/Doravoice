@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DoraVoice Capsule</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        overflow: hidden;
+        font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif;
+        user-select: none;
+      }
+      .capsule {
+        margin: 8px;
+        padding: 12px 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        box-shadow: 0 12px 28px rgba(2, 6, 23, 0.18);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #0f172a;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #10b981;
+      }
+      .dot.locked {
+        background: #f59e0b;
+      }
+      .transcript {
+        font-size: 15px;
+        line-height: 1.45;
+        max-height: 46px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .committed {
+        color: #111827;
+        font-weight: 500;
+      }
+      .provisional {
+        color: #9ca3af;
+      }
+      .copy-btn {
+        border: none;
+        border-radius: 8px;
+        background: #111827;
+        color: #ffffff;
+        padding: 4px 10px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        display: none;
+      }
+      .copy-btn.visible {
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="capsule">
+      <div class="row">
+        <span class="badge">
+          <span id="dot" class="dot"></span>
+          <span id="mode-label">DoraVoice 聆听中</span>
+        </span>
+        <button id="copy-btn" class="copy-btn" type="button">复制</button>
+      </div>
+      <div class="transcript">
+        <span id="committed" class="committed"></span>
+        <span id="provisional" class="provisional"></span>
+      </div>
+    </div>
+
+    <script>
+      const dotEl = document.getElementById('dot');
+      const modeLabelEl = document.getElementById('mode-label');
+      const committedEl = document.getElementById('committed');
+      const provisionalEl = document.getElementById('provisional');
+      const copyBtn = document.getElementById('copy-btn');
+      let latestToastText = '';
+
+      copyBtn.addEventListener('click', () => {
+        if (latestToastText && window.doravoiceCapsule) {
+          window.doravoiceCapsule.copyToastText(latestToastText);
+          copyBtn.textContent = '已复制';
+        }
+      });
+
+      if (window.doravoiceCapsule) {
+        window.doravoiceCapsule.onUpdate((payload) => {
+          dotEl.className = payload.mode === 'locked' ? 'dot locked' : 'dot';
+          if (payload.mode === 'toast') {
+            modeLabelEl.textContent = 'DoraVoice 已归档（点击复制）';
+            committedEl.textContent = payload.toastText || '';
+            provisionalEl.textContent = '';
+            latestToastText = payload.toastText || '';
+            copyBtn.textContent = '复制';
+            copyBtn.classList.add('visible');
+            return;
+          }
+          copyBtn.classList.remove('visible');
+          latestToastText = '';
+          modeLabelEl.textContent =
+            payload.mode === 'locked'
+              ? 'DoraVoice 锁定连录中'
+              : payload.mode === 'settling'
+                ? '正在收口…'
+                : 'DoraVoice 按住说话中';
+          committedEl.textContent = payload.committedPrefix || '';
+          provisionalEl.textContent = payload.provisionalText || '';
+        });
+      }
+
+      if (window.doravoiceAudio) {
+        let captureDesired = false;
+        let startingPromise = null;
+        let audioContext = null;
+        let mediaStream = null;
+        let sourceNode = null;
+        let workletNode = null;
+
+        function stopStreamTracks(stream) {
+          if (!stream) return;
+          for (const track of stream.getTracks()) {
+            try {
+              track.stop();
+            } catch {}
+          }
+        }
+
+        function stopMicCapture() {
+          captureDesired = false;
+          if (workletNode) {
+            try {
+              workletNode.port.onmessage = null;
+              workletNode.disconnect();
+            } catch {}
+            workletNode = null;
+          }
+          if (sourceNode) {
+            try {
+              sourceNode.disconnect();
+            } catch {}
+            sourceNode = null;
+          }
+          if (mediaStream) {
+            stopStreamTracks(mediaStream);
+            mediaStream = null;
+          }
+          if (audioContext) {
+            const ctxToClose = audioContext;
+            audioContext = null;
+            void ctxToClose.close().catch(() => {});
+          }
+        }
+
+        async function startMicCapture() {
+          captureDesired = true;
+          if (audioContext && mediaStream) return;
+          if (startingPromise) return startingPromise;
+
+          startingPromise = (async () => {
+            let localStream = null;
+            let localCtx = null;
+            try {
+              const allDevices = await navigator.mediaDevices.enumerateDevices();
+              const inputs = [];
+              const outputs = [];
+              for (const dev of allDevices) {
+                if (dev.kind === 'audioinput') {
+                  inputs.push({
+                    id: dev.deviceId,
+                    label: dev.label || '',
+                    kind: 'audioinput',
+                  });
+                } else if (dev.kind === 'audiooutput') {
+                  outputs.push({
+                    id: dev.deviceId,
+                    label: dev.label || '',
+                    kind: 'audiooutput',
+                  });
+                }
+              }
+
+              const selection = await window.doravoiceAudio.selectInputDevice({
+                inputs,
+                outputs,
+              });
+              if (!captureDesired) return;
+
+              const baseAudioConstraints = {
+                channelCount: 1,
+                echoCancellation: false,
+                noiseSuppression: false,
+                autoGainControl: false,
+              };
+
+              try {
+                localStream = await navigator.mediaDevices.getUserMedia({
+                  audio:
+                    selection && selection.selectedId
+                      ? { ...baseAudioConstraints, deviceId: { exact: selection.selectedId } }
+                      : baseAudioConstraints,
+                });
+              } catch {
+                localStream = await navigator.mediaDevices.getUserMedia({
+                  audio: baseAudioConstraints,
+                });
+              }
+
+              if (!captureDesired) {
+                stopStreamTracks(localStream);
+                return;
+              }
+
+              localCtx = new AudioContext();
+              if (localCtx.state === 'suspended') {
+                await localCtx.resume();
+              }
+
+              const workletCode = await window.doravoiceAudio.getWorkletCode();
+              if (!captureDesired) {
+                stopStreamTracks(localStream);
+                await localCtx.close().catch(() => {});
+                return;
+              }
+
+              const blobUrl = URL.createObjectURL(
+                new Blob([workletCode], { type: 'application/javascript' }),
+              );
+              try {
+                await localCtx.audioWorklet.addModule(blobUrl);
+              } finally {
+                URL.revokeObjectURL(blobUrl);
+              }
+
+              if (!captureDesired) {
+                stopStreamTracks(localStream);
+                await localCtx.close().catch(() => {});
+                return;
+              }
+
+              const src = localCtx.createMediaStreamSource(localStream);
+              const node = new AudioWorkletNode(localCtx, 'pcm-16k-processor');
+              node.port.onmessage = (event) => {
+                const msg = event.data;
+                if (!captureDesired || !msg || msg.type !== 'pcm16' || !msg.buffer) {
+                  return;
+                }
+                window.doravoiceAudio.sendPcmChunk({
+                  buffer: msg.buffer,
+                  rmsDbfs: msg.rmsDbfs,
+                  capturedAtMs: msg.capturedAtMs,
+                });
+              };
+              src.connect(node);
+
+              audioContext = localCtx;
+              mediaStream = localStream;
+              sourceNode = src;
+              workletNode = node;
+            } catch {
+              if (localStream) stopStreamTracks(localStream);
+              if (localCtx) void localCtx.close().catch(() => {});
+            } finally {
+              startingPromise = null;
+            }
+          })();
+
+          return startingPromise;
+        }
+
+        window.doravoiceAudio.onMicControl((cmd) => {
+          if (!cmd || !cmd.action) return;
+          if (cmd.action === 'start') {
+            void startMicCapture();
+          } else if (cmd.action === 'stop') {
+            stopMicCapture();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

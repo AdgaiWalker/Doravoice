@@ -1,0 +1,24 @@
+{
+  "name": "doravoice",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p packages/core/tsconfig.json --noEmit && tsc -p packages/server/tsconfig.json --noEmit && tsc -p packages/cli/tsconfig.json --noEmit && tsc -p packages/web/tsconfig.json --noEmit && tsc -p packages/desktop/tsconfig.json --noEmit && ([ ! -f tests/acceptance/tsconfig.json ] || tsc -p tests/acceptance/tsconfig.json --noEmit) && ([ ! -f scripts/tsconfig.json ] || tsc -p scripts/tsconfig.json --noEmit)",
+    "build": "(cd packages/web && bun run build) && tsc -p packages/cli/tsconfig.json --noEmit && tsc -p packages/desktop/tsconfig.json --noEmit",
+    "verify:atomic": "bun run scripts/verify-atomic.ts",
+    "verify:core": "bun run scripts/verify-atomic.ts --suite core",
+    "verify:web": "bun run scripts/verify-atomic.ts --suite web",
+    "verify:desktop": "bun run scripts/verify-atomic.ts --suite desktop",
+    "verify:github": "bun run scripts/verify-atomic.ts --suite github",
+    "verify:dorazoom": "bun run scripts/verify-atomic.ts --suite dorazoom"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
